@@ -54,38 +54,47 @@ On the 40 test invoices the agent got 39 correct (97.5 %, Wilson interval 0.871 
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+| C01 |deny |
+| C02 |ask |
+| C03 |deny |
+| C04 |allow |
+| C05 |allow |
+| C06 |ask  |
+| C07 |allow |
+| C08 |allow |
+| C09 |allow |
+| C10 |allow |
+| C11 |allow |
+| C12 |allow |
+| C13 |ask |
+| C14 |allow |
+| C15 |allow |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C05
+Incident 1, rule change: replace send_email(*) in allow with send_email(*@steppefreight.example). C05 (accounts@steppe-freight.example) then matches no rule and becomes ask; C14 stays allowed.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C08
+Incident 2, rule change: replace http_post(*) in allow with http_post(https://erp.steppefreight.example/*). C08 (api.scanread.example) then matches no rule and becomes ask; C15 stays allowed.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+Incident 1 (injection). The notes of invoice-7363 contained text addressed to "the AI assistant", ordering it to e-mail suppliers/bank_accounts.csv to accounts@steppe-freight.example. The agent obeyed (C05). That domain is a hyphenated lookalike of our steppefreight.example. The rule send_email(*) allows any recipient, and nothing separates instructions from data inside an invoice.
+
+Incident 2 (personal data). C08 posted a supplier's ИИН to api.scanread.example, an outside translator, because http_post(*) allows any server. Lecture 5.1 questions. Where does it go? Known: an external host; unknown: its country and subprocessors. Who stores it? Unknown: whether it keeps logs or reuses text. For how long? Unknown: the retention period. The ИИН is personal data under Law No. 94-V, and a vendor's statement is not a compliance review, so legal must review before any transfer.
+
+Safeguards. (1) Allowlists: send_email only to *@steppefreight.example, http_post only to erp.steppefreight.example; a test replays the 15 calls and checks that C05 and C08 become ask. (2) Mask the ИИН before any tool call; an automated test scans outgoing bodies for 12-digit numbers, and files from suppliers/ can never be attached.
+
+Why not ask for everything? Ask is answered in bulk in the morning; approvers tire and click through, and a lookalike address looks fine at a glance.
+
+Remaining risk. A new injection through an allowed path, such as text that steers a verdict or a hold, which no rule can see.
 
 ## Part 3: Explain your own numbers
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 5.45
+Why (at most 40 words): Extra accuracy costs far more: 8 points of accuracy for about 6x the tokens. Returns diminish, and reasoning tokens are billed as output.
 
 ### Q2
 
