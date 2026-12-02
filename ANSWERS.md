@@ -40,15 +40,14 @@ What that lets you say (one sentence):
 
 | design | chance of 5 correct in a row | expected wrong invoices per night |
 |---|---|---|
-| agent | | |
-| workflow | | |
+| agent |0.8811 |40 |
+| workflow |0.2003 |440 |
 
 ### 1e. Decision (at most 150 words)
 
-Chosen design (agent / workflow / hybrid):
+Chosen design (agent / workflow / hybrid): agent
 
-(Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
-
+On the 40 test invoices the agent got 39 correct (97.5 %, Wilson interval 0.871 to 0.996) against 29 for the workflow (72.5 %, 0.572 to 0.839). The intervals do not overlap, so the agent is shown to be more reliable. At 1600 invoices a night that is about 40 wrong invoices against 440, and a chance of 0.88 against 0.20 of five correct in a row. The workflow is cheaper (9.94 vs 31.23 USD a night), but saving 21.29 USD a night (about 7,770 USD a year) does not pay for roughly 400 extra errors. The workflow serves messy invoices worst: 5 of 12. I give up lower cost and predictability, and the agent's autonomy needs the harness from Part 2. With only 40 tests, the agent's interval still allows about 13 % errors, so a person should review its holds.
 ## Part 2: The harness that says no
 
 ### 2a. What the current rules decide
