@@ -18,22 +18,22 @@ Fingerprint:0eb6e5ab
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent | | | | | | |
-| workflow | | | | | | |
+| agent | 6373 | 28943 | 1400 | 0.01952076 USD | 31.233216 USD | 11400.12 USD |
+| workflow | 2465 | 4143 | 460 | 0.00621516 USD | 9.944256 USD | 3629.65 USD |
 
 ### 1c. Success on the test invoices
 
 | design | correct (of 40) | success rate | lower | upper |
 |---|---|---|---|---|
-| agent | | | | |
-| workflow | | | | |
+| agent | 39 | 0.9750 | 0.8712 | 0.9956 |
+| workflow | 29 | 0.7250 | 0.5716 | 0.8389 |
 
 | design | kzt (of 16) | usd (of 12) | messy (of 12) |
 |---|---|---|---|
-| agent | | | |
-| workflow | | | |
+| agent | 15 | 12 | 12 |
+| workflow | 14 | 10 | 5 |
 
-Do the two overall intervals overlap (yes / no):
+Do the two overall intervals overlap (yes / no):no
 What that lets you say (one sentence):
 
 ### 1d. Reliability
