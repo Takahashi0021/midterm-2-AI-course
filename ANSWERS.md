@@ -1,6 +1,6 @@
 # Midterm 2: answers
 
-GitHub username:Takahashi0021
+GitHub username:takahashi0021
 Session code:PEPPER-36
 Fingerprint:0eb6e5ab
 
@@ -9,8 +9,7 @@ Fingerprint:0eb6e5ab
 > decimal point and a normal minus sign (-44000). Give costs to at least 4 significant digits.
 
 ## AI-use declaration
-
-(About half a page: which assistants or tools you used and for what. If you used none, say so.)
+I used Claude (Anthropic's AI assistant, claude.ai) during this exam, together with Google Colab (Python, pandas) to run the generator and compute results. I used no other AI tool. What I did myself: ran the generator and checked that the fingerprint matches (0eb6e5ab), ran the Colab code on the full data, checked the calculations and the rule changes against the 15 calls, and edited the drafts of 1e, 2c and Part 3 into my own words.
 
 ## Part 1: Agent or workflow?
 
@@ -98,20 +97,20 @@ Why (at most 40 words): Extra accuracy costs far more: 8 points of accuracy for 
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number:11200
+Why (at most 40 words): Only descriptions stay in context; unused bodies are not loaded. In a many-step agent the whole context is re-sent every step, so the saving repeats and leaves room for useful content.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number:1341.675
+Why (at most 40 words):With gamma = 0 the agent cares only about the immediate reward R_1. It grabs quick wins and ignores delayed consequences, such as errors, lost customers or late payments, which can hurt a business.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number:-192000
+Why (at most 40 words):Reward correct closes (+200) and penalize wrong ones (-4000), or audit a sample. It can still be gamed: closing only easy invoices, deferring hard ones, or passing them to a person to dodge penalties.
 
 ### Q5
 
-Number:
-Why (at most 40 words):
+Number:68040
+Why (at most 40 words):An approximator generalizes to unseen states and needs far less memory than a table. It can overfit, be inaccurate on rare states, or diverge, and its errors are harder to inspect.
